@@ -103,42 +103,92 @@
       font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
+    /* String Three Sevens Remuda mark (aligned with site style) */
     .logo37{
       display:flex;
-      align-items:center;
-      gap:10px;
-      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-transform:uppercase;
-      letter-spacing:.14em;
-      font-size:11px;
-      color:rgba(246,241,230,.92);
-      white-space:nowrap;
-    }
-
-    .mark{
-      width:46px;
-      height:32px;
-      border:1px solid rgba(246,241,230,.28);
-      border-radius:10px;
-      display:grid;
-      place-items:center;
-      background:rgba(255,255,255,.03);
-      font-weight:700;
-      letter-spacing:.10em;
-      color:rgba(246,241,230,.92);
-    }
-
-    h1{
+      flex-direction:column;
+      align-items:flex-end;
       font-family:"Cinzel", ui-serif, Georgia, serif;
-      margin:18px 0 8px;
-      font-size: clamp(36px, 4.8vw, 58px);
-      line-height:1.02;
       text-transform:uppercase;
-      letter-spacing:.06em;
+      color:rgba(246,241,230,.92);
+    }
+
+    .logo37-bar{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.55em;
+      padding:6px 14px 4px;
+      border-top:1px solid rgba(246,241,230,.35);
+      border-bottom:1px solid rgba(246,241,230,.35);
+      background:rgba(0,0,0,.18);
+    }
+
+    .logo37-word{
+      font-size:10px;
+      letter-spacing:.22em;
+      color:rgba(246,241,230,.92);
+    }
+
+    .logo37-dot{
+      font-size:12px;
+      color:rgba(246,241,230,.70);
+    }
+
+    .logo37-777{
+      font-size:26px;
+      letter-spacing:.22em;
+      line-height:1;
+      color:rgba(246,241,230,.98);
+    }
+
+    .logo37-sub{
+      margin-top:5px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size:9px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    /* Cowboy Polo Circuit hero wordmark (matches site style) */
+    .hero-wm{
+      margin:18px 0 8px;
+    }
+
+    .hero-wm-main{
+      font-family:"Cinzel", ui-serif, Georgia, serif;
+      font-size:clamp(34px, 4.4vw, 52px);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      line-height:1.05;
+    }
+
+    .hero-wm-mid{
+      margin-top:6px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.30em;
+      color:rgba(246,241,230,.80);
+    }
+
+    .hero-wm-mid span{
+      padding:0 .45em;
+      color:rgba(246,241,230,.70);
+    }
+
+    .hero-wm-sub{
+      margin-top:8px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:var(--muted);
     }
 
     .tagline{
-      margin:0;
+      margin:10px 0 0;
       font-size: clamp(16px, 2.1vw, 20px);
       color:rgba(246,241,230,.86);
       max-width:70ch;
@@ -277,6 +327,7 @@
       .hero{ grid-template-columns:1fr; }
       .callouts{ grid-template-columns:1fr; }
       .topline{ justify-content:flex-start; gap:12px; }
+      .logo37{ align-items:flex-start; margin-left:auto; }
     }
 
     @media print{
@@ -298,17 +349,30 @@
         <div class="topline">
           <div class="chips">
             <span class="chip">Cowboy Polo Circuit</span>
-            <span class="chip">American Field Sport Reborn</span>
-            <span class="chip">Founding Pilot</span>
+            <span class="chip">String 7̶7̶7̶ Remuda</span>
+            <span class="chip">Polo Patronium</span>
           </div>
 
-          <div class="logo37" aria-label="Three Sevens">
-            <span class="mark">3 7 7</span>
-            <span>Three Sevens</span>
+          <div class="logo37" aria-label="String Three Sevens Remuda">
+            <div class="logo37-bar">
+              <span class="logo37-word">Three</span>
+              <span class="logo37-dot">·</span>
+              <span class="logo37-777">7̶7̶7̶</span>
+              <span class="logo37-dot">·</span>
+              <span class="logo37-word">Sevens</span>
+            </div>
+            <div class="logo37-sub">String Remuda</div>
           </div>
         </div>
 
-        <h1>Cowboy Polo Circuit</h1>
+        <div class="hero-wm" aria-label="Cowboy Polo Circuit wordmark">
+          <div class="hero-wm-main">Cowboy&nbsp;Polo</div>
+          <div class="hero-wm-mid">
+            <span>·</span>Circuit<span>·</span>
+          </div>
+          <div class="hero-wm-sub">American Development Pipeline</div>
+        </div>
+
         <p class="tagline">
           <b>Featuring Creek Plantation Training Center</b> — the Southeast destination for Cowboy Polo weekends.
           Western horsemanship meets open-field play. Riders bring their own horses. A new tradition begins.
@@ -322,7 +386,7 @@
             <p class="bigline">Creek Plantation • Martin, South Carolina</p>
             <ul class="list">
               <li><b>BYOH Clinic + Field Session</b> (horsemanship, pace, positioning)</li>
-              <li><b>Stick & Ball Fundamentals</b> (safety-first, correct mechanics)</li>
+              <li><b>Stick &amp; Ball Fundamentals</b> (safety-first, correct mechanics)</li>
               <li><b>Exhibition Chukkers</b> (controlled, cinematic, real play)</li>
               <li><b>Prospect Showcase</b> (private treaty placements)</li>
             </ul>
@@ -330,22 +394,22 @@
 
           <div class="block schedule">
             <p class="blockTitle">Weekend Order</p>
-            <p><b>Friday</b> — Arrival & Ranch Supper</p>
-            <p><b>Saturday</b> — Horsemanship & Field Instruction</p>
-            <p><b>Sunday</b> — Exhibition Play & Prospect Placement</p>
+            <p><b>Friday</b> — Arrival &amp; Ranch Supper</p>
+            <p><b>Saturday</b> — Horsemanship &amp; Field Instruction</p>
+            <p><b>Sunday</b> — Exhibition Play &amp; Prospect Placement</p>
 
             <div style="margin-top:12px;border-top:1px solid rgba(246,241,230,.16);padding-top:12px">
-              <p class="blockTitle">The 777 Remuda</p>
+              <p class="blockTitle">The 7̶7̶7̶ Remuda</p>
               <p style="margin:0;color:rgba(246,241,230,.86);font-size:16px;line-height:1.25;">
-                <b>777</b> — open-field performance horses<br>
-                <b>CP / 777</b> — Creek purpose-raised founding stock
+                <b>7̶7̶7̶</b> — open-field performance horses<br>
+                <b>CP / 7̶7̶7̶</b> — Creek purpose-raised founding stock
               </p>
             </div>
           </div>
         </div>
 
         <div class="callouts" aria-label="Highlights">
-          <div class="callout"><b>For Riders</b>Western riders & polo-curious — all levels welcome, safety first.</div>
+          <div class="callout"><b>For Riders</b>Western riders &amp; polo-curious — all levels welcome, safety first.</div>
           <div class="callout"><b>For Breeders</b>A new lane for open-field prospects and long-strided type horses.</div>
           <div class="callout"><b>For Patrons</b>Founding weekend access, placements, and the remuda story.</div>
         </div>
