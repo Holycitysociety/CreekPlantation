@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Chronicle — Field Edition | Cowboy Polo Arrives</title>
+  <title>The Chronicle — Field Edition | Cowboy Polo Circuit</title>
 
   <!-- Old newspaper serif (Google Font). If it fails, it falls back to system serif. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@
     }
 
     *{ box-sizing:border-box; }
-
     html,body{ height:100%; }
 
     body{
@@ -115,10 +114,54 @@
       flex-wrap:wrap;
     }
 
+    /* Feature bar (Creek + 37 mark) */
+    .featurebar{
+      margin: 12px 0 6px;
+      border-top: 1px solid rgba(0,0,0,.75);
+      border-bottom: 1px solid rgba(0,0,0,.75);
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .creekTag{
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-weight:700;
+      font-size:12px;
+    }
+
+    .logo37{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-weight:700;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .mark{
+      width:40px;
+      height:24px;
+      border:2px solid rgba(0,0,0,.85);
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      letter-spacing:.12em;
+      font-size:14px;
+      line-height:1;
+      background: rgba(255,255,255,.35);
+    }
+
     /* Big announcement typography */
     .banner{
       text-align:center;
-      padding: 12px 0 6px;
+      padding: 10px 0 6px;
     }
 
     .banner .headline{
@@ -157,7 +200,7 @@
 
     .takeover .blurb{
       margin:0 auto;
-      max-width: 70ch;
+      max-width: 72ch;
       font-size: 16px;
       line-height:1.25;
       color: var(--ink);
@@ -260,6 +303,7 @@
       .masthead .name{ font-size: 30px; }
       .split{ grid-template-columns: 1fr; }
       .dateline{ justify-content:center; }
+      .featurebar{ justify-content:center; text-align:center; }
     }
 
     /* Print */
@@ -291,15 +335,24 @@
           <span>EXTRA</span>
         </div>
 
+        <!-- Creek featured prominently + simple 37 mark -->
+        <div class="featurebar" aria-label="Featured brand line">
+          <div class="creekTag">Featuring Creek Plantation Training Center</div>
+          <div class="logo37">
+            <span class="mark" aria-label="Three Sevens mark">3✦7</span>
+            <span>Three Sevens</span>
+          </div>
+        </div>
+
         <section class="banner" aria-label="Main headline">
-          <div class="headline">COWBOY POLO ARRIVES</div>
-          <p class="subhead">A New American Field Sport Is Established</p>
+          <div class="headline">COWBOY POLO CIRCUIT</div>
+          <p class="subhead">An American Field Sport Reborn</p>
         </section>
 
         <section class="takeover" aria-label="Announcement">
           <p class="kicker">THE FOUNDING RANCH WEEKEND</p>
           <p class="blurb">
-            On the fields of <b>Creek Plantation Training Center</b>, the founding weekend of <b>Cowboy Polo</b> will be held.
+            On the fields of <b>Creek Plantation Training Center</b>, the founding weekend of the <b>Cowboy Polo Circuit</b> will be held.
             Western horsemanship meets open-field play. Riders bring their own horses. A new tradition begins.
           </p>
         </section>
@@ -326,7 +379,7 @@
 
         <footer class="footer">
           <p class="place">Creek Plantation Training Center • Martin, South Carolina</p>
-          <p class="brands">Cowboy Polo • The 777 Remuda</p>
+          <p class="brands">Cowboy Polo Circuit • Three Sevens • The 777 Remuda</p>
           <p class="fine">Attendance by limited invitation. Bring-your-own-horse for mounted participants. Dates to be announced.</p>
         </footer>
 
