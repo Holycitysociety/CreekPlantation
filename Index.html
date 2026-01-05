@@ -3,388 +3,368 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Chronicle — Field Edition | Cowboy Polo Circuit</title>
+  <title>Cowboy Polo Circuit — Creek Plantation | Poster</title>
 
-  <!-- Old newspaper serif (Google Font). If it fails, it falls back to system serif. -->
+  <!-- Cinematic serif + readable sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --paper:#f4f1ea;
-      --ink:#0a0a0a;
-      --rule:#1b1b1b;
-      --muted:#2a2a2a;
+      --bg:#070606;
+      --ink:#f6f1e6;
+      --muted:#d6c9b2;
+      --gold:#c9a25a;
+      --line:rgba(246,241,230,.22);
+      --glass:rgba(255,255,255,.05);
+      --shadow: 0 18px 70px rgba(0,0,0,.6);
       --maxw: 980px;
     }
 
-    *{ box-sizing:border-box; }
-    html,body{ height:100%; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
 
     body{
       margin:0;
       color:var(--ink);
-      background: var(--paper);
-      font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-    }
-
-    /* Subtle newspaper grain + vignette (still black & white) */
-    body::before{
-      content:"";
-      position:fixed; inset:0;
-      pointer-events:none;
       background:
-        radial-gradient(1200px 900px at 50% 35%, rgba(0,0,0,.06), transparent 60%),
-        repeating-linear-gradient(0deg, rgba(0,0,0,.018), rgba(0,0,0,.018) 1px, transparent 1px, transparent 3px);
-      mix-blend-mode:multiply;
-      opacity:.75;
+        radial-gradient(900px 520px at 18% 14%, rgba(201,162,90,.18), transparent 60%),
+        radial-gradient(860px 560px at 82% 28%, rgba(246,241,230,.10), transparent 62%),
+        radial-gradient(900px 700px at 60% 110%, rgba(201,162,90,.10), transparent 60%),
+        linear-gradient(180deg, #050404 0%, #080707 45%, #040303 100%);
+      font-family:"EB Garamond", ui-serif, Georgia, serif;
     }
 
-    .page{
+    .wrap{
       min-height:100vh;
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:18px;
+      padding:22px;
     }
 
-    .sheet{
+    .poster{
       width:min(var(--maxw), 100%);
-      background: var(--paper);
-      border: 4px double var(--ink);
-      box-shadow: 0 18px 60px rgba(0,0,0,.20);
+      border:1px solid var(--line);
+      border-radius:26px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)),
+        radial-gradient(720px 420px at 20% 10%, rgba(201,162,90,.14), transparent 60%),
+        radial-gradient(660px 420px at 85% 25%, rgba(246,241,230,.08), transparent 62%);
+      box-shadow: var(--shadow);
       position:relative;
     }
 
-    /* Inner border like a printed plate */
-    .sheet::before{
+    /* subtle film grain */
+    .poster::before{
       content:"";
-      position:absolute; inset:10px;
-      border: 2px solid rgba(0,0,0,.85);
+      position:absolute; inset:0;
       pointer-events:none;
+      background:
+        radial-gradient(700px 380px at 50% 10%, rgba(246,241,230,.10), transparent 62%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.02), rgba(255,255,255,.02) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode:screen;
+      opacity:.45;
     }
 
-    .inner{
-      padding: 26px 30px 20px;
+    header{
+      padding:34px 34px 20px;
+      border-bottom:1px solid var(--line);
       position:relative;
       z-index:1;
     }
 
-    /* Masthead */
-    .masthead{
-      text-align:center;
-      padding-top:6px;
-    }
-
-    .masthead .name{
-      font-family: "IM Fell English", "Libre Baskerville", serif;
-      font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      font-size: 40px;
-      line-height:1.05;
-    }
-
-    .masthead .edition{
-      margin-top:6px;
-      font-size: 12px;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-      color:var(--muted);
-    }
-
-    .rule{
-      height:0;
-      border-top: 3px solid var(--ink);
-      border-bottom: 1px solid rgba(0,0,0,.8);
-      margin: 14px 0 10px;
-    }
-
-    .dateline{
+    .topline{
       display:flex;
-      justify-content:space-between;
-      gap:10px;
-      font-size: 12px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:var(--muted);
       flex-wrap:wrap;
-    }
-
-    /* Feature bar (Creek + 37 mark) */
-    .featurebar{
-      margin: 12px 0 6px;
-      border-top: 1px solid rgba(0,0,0,.75);
-      border-bottom: 1px solid rgba(0,0,0,.75);
-      padding: 10px 12px;
-      display:flex;
+      gap:10px 12px;
       align-items:center;
       justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
     }
 
-    .creekTag{
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 10px;
+      align-items:center;
+    }
+
+    .chip{
+      border:1px solid rgba(201,162,90,.35);
+      color:rgba(246,241,230,.92);
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      letter-spacing:.12em;
       text-transform:uppercase;
-      letter-spacing:.16em;
-      font-weight:700;
-      font-size:12px;
+      font-size:11px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     .logo37{
-      display:inline-flex;
+      display:flex;
       align-items:center;
-      gap:8px;
+      gap:10px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
       text-transform:uppercase;
-      letter-spacing:.22em;
-      font-weight:700;
-      font-size:12px;
+      letter-spacing:.14em;
+      font-size:11px;
+      color:rgba(246,241,230,.92);
       white-space:nowrap;
     }
 
     .mark{
-      width:40px;
-      height:24px;
-      border:2px solid rgba(0,0,0,.85);
+      width:46px;
+      height:32px;
+      border:1px solid rgba(246,241,230,.28);
+      border-radius:10px;
       display:grid;
       place-items:center;
-      font-weight:700;
-      letter-spacing:.12em;
-      font-size:14px;
-      line-height:1;
-      background: rgba(255,255,255,.35);
-    }
-
-    /* Big announcement typography */
-    .banner{
-      text-align:center;
-      padding: 10px 0 6px;
-    }
-
-    .banner .headline{
-      font-weight:700;
-      letter-spacing:.06em;
-      text-transform:uppercase;
-      font-size: clamp(44px, 6vw, 82px);
-      line-height: .95;
-      margin: 8px 0 8px;
-    }
-
-    .banner .subhead{
+      background:rgba(255,255,255,.03);
       font-weight:700;
       letter-spacing:.10em;
+      color:rgba(246,241,230,.92);
+    }
+
+    h1{
+      font-family:"Cinzel", ui-serif, Georgia, serif;
+      margin:18px 0 8px;
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height:1.02;
       text-transform:uppercase;
-      font-size: clamp(16px, 2.2vw, 24px);
-      line-height:1.1;
-      margin: 0;
+      letter-spacing:.06em;
     }
 
-    .takeover{
-      margin-top: 14px;
-      border-top: 4px solid var(--ink);
-      border-bottom: 4px solid var(--ink);
-      padding: 14px 12px;
-      text-align:center;
+    .tagline{
+      margin:0;
+      font-size: clamp(16px, 2.1vw, 20px);
+      color:rgba(246,241,230,.86);
+      max-width:70ch;
     }
 
-    .takeover .kicker{
-      font-weight:700;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-      font-size: 14px;
-      margin:0 0 10px;
+    .tagline b{ color: var(--gold); }
+
+    .content{
+      padding:22px 34px 26px;
+      position:relative;
+      z-index:1;
     }
 
-    .takeover .blurb{
-      margin:0 auto;
-      max-width: 72ch;
-      font-size: 16px;
-      line-height:1.25;
-      color: var(--ink);
-    }
-
-    .split{
+    .hero{
       display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 16px;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
       align-items:start;
     }
 
-    .box{
-      border: 2px solid rgba(0,0,0,.85);
-      padding: 14px 14px 12px;
-      background: rgba(255,255,255,.25);
+    .block{
+      border:1px solid rgba(246,241,230,.16);
+      border-radius:18px;
+      padding:16px;
+      background:rgba(0,0,0,.18);
     }
 
-    .box h3{
+    .blockTitle{
+      font-family:"Cinzel", ui-serif, Georgia, serif;
+      text-transform:uppercase;
+      letter-spacing:.10em;
+      font-size:13px;
       margin:0 0 10px;
+      color:rgba(246,241,230,.90);
+    }
+
+    .bigline{
+      font-family:"Cinzel", ui-serif, Georgia, serif;
       text-transform:uppercase;
-      letter-spacing:.16em;
-      font-size: 14px;
-      font-weight:700;
+      letter-spacing:.08em;
+      font-size:16px;
+      margin:0 0 10px;
+      color:rgba(246,241,230,.95);
     }
 
-    .remudaTitle{
-      font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      font-size: 18px;
-      margin: 0 0 8px;
-    }
-
-    .lines{
+    .list{
       margin:0;
-      padding-left: 18px;
-      line-height:1.2;
-      font-size: 15px;
+      padding-left:18px;
+      color:rgba(246,241,230,.86);
+      line-height:1.25;
+      font-size:16px;
     }
 
-    .schedule{
+    .schedule p{
       margin:0;
-      line-height:1.28;
-      font-size: 15px;
+      color:rgba(246,241,230,.86);
+      font-size:16px;
+      line-height:1.35;
     }
     .schedule b{
+      color:rgba(246,241,230,.95);
+      text-transform:uppercase;
+      letter-spacing:.10em;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size:12px;
+    }
+
+    .callouts{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .callout{
+      border:1px solid rgba(246,241,230,.14);
+      border-radius:16px;
+      padding:12px 12px;
+      background:rgba(255,255,255,.03);
+      font-size:14px;
+      line-height:1.2;
+      color:rgba(246,241,230,.88);
+    }
+
+    .callout b{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
       text-transform:uppercase;
       letter-spacing:.12em;
+      font-size:11px;
+      display:block;
+      margin-bottom:6px;
+      color:rgba(246,241,230,.92);
     }
 
     .quote{
-      margin: 16px 0 10px;
+      margin:16px 0 0;
       text-align:center;
       font-style:italic;
-      font-size: 16px;
-      line-height:1.2;
-      border-top: 1px solid rgba(0,0,0,.75);
-      border-bottom: 1px solid rgba(0,0,0,.75);
-      padding: 10px 10px;
+      color:rgba(246,241,230,.88);
+      border-top:1px solid rgba(246,241,230,.18);
+      border-bottom:1px solid rgba(246,241,230,.18);
+      padding:12px 10px;
     }
 
-    .footer{
-      text-align:center;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(0,0,0,.75);
-      color: var(--muted);
+    footer{
+      padding:16px 34px 18px;
+      border-top:1px solid var(--line);
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:10px 14px;
+      align-items:flex-end;
     }
 
-    .footer .place{
-      color: var(--ink);
-      font-weight:700;
+    .where{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-transform:uppercase;
       letter-spacing:.14em;
-      text-transform:uppercase;
-      font-size: 12px;
-      margin: 0 0 6px;
+      font-size:11px;
+      color:rgba(246,241,230,.86);
     }
 
-    .footer .brands{
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      font-size: 12px;
-      margin:0 0 10px;
-      color: var(--ink);
+    .cta{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size:13px;
+      color:rgba(246,241,230,.88);
+      text-align:right;
+    }
+    .cta a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,162,90,.45); }
+    .cta a:hover{ border-bottom-color: rgba(201,162,90,.9); }
+
+    @media (max-width: 860px){
+      header, .content, footer{ padding-left:18px; padding-right:18px; }
+      .hero{ grid-template-columns:1fr; }
+      .callouts{ grid-template-columns:1fr; }
+      .topline{ justify-content:flex-start; gap:12px; }
     }
 
-    .fine{
-      font-size: 11px;
-      letter-spacing:.04em;
-      line-height:1.25;
-      margin:0 0 6px;
-    }
-
-    /* Mobile */
-    @media (max-width: 760px){
-      .inner{ padding: 20px 16px 16px; }
-      .sheet::before{ inset:8px; }
-      .masthead .name{ font-size: 30px; }
-      .split{ grid-template-columns: 1fr; }
-      .dateline{ justify-content:center; }
-      .featurebar{ justify-content:center; text-align:center; }
-    }
-
-    /* Print */
     @media print{
-      body{ background:#fff; }
-      body::before{ display:none; }
-      .page{ padding:0; }
-      .sheet{ box-shadow:none; border: 3px double #000; }
-      .sheet::before{ border: 2px solid #000; }
+      body{ background:#fff; color:#111; }
+      .poster{ box-shadow:none; }
+      .poster::before{ display:none; }
+      header, .content, footer{ color:#111; }
+      .chip, .block, .callout{ background:#fff; }
+      .cta a{ color:#111; border:none; text-decoration:underline; }
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
-    <article class="sheet" role="document" aria-label="Front page announcement poster">
-      <div class="inner">
+  <div class="wrap">
+    <main class="poster" role="document" aria-label="Cowboy Polo Circuit Poster">
 
-        <header class="masthead">
-          <div class="name">The Chronicle</div>
-          <div class="edition">Field Edition — Special Announcement</div>
-        </header>
+      <header>
+        <div class="topline">
+          <div class="chips">
+            <span class="chip">Cowboy Polo Circuit</span>
+            <span class="chip">American Field Sport Reborn</span>
+            <span class="chip">Founding Pilot</span>
+          </div>
 
-        <div class="rule"></div>
-
-        <div class="dateline">
-          <span>MARTIN, SOUTH CAROLINA</span>
-          <span>SPRING 2026</span>
-          <span>EXTRA</span>
-        </div>
-
-        <!-- Creek featured prominently + simple 37 mark -->
-        <div class="featurebar" aria-label="Featured brand line">
-          <div class="creekTag">Featuring Creek Plantation Training Center</div>
-          <div class="logo37">
-            <span class="mark" aria-label="Three Sevens mark">3✦7</span>
+          <div class="logo37" aria-label="Three Sevens">
+            <span class="mark">3 7 7</span>
             <span>Three Sevens</span>
           </div>
         </div>
 
-        <section class="banner" aria-label="Main headline">
-          <div class="headline">COWBOY POLO CIRCUIT</div>
-          <p class="subhead">An American Field Sport Reborn</p>
-        </section>
+        <h1>Cowboy Polo Circuit</h1>
+        <p class="tagline">
+          <b>Featuring Creek Plantation Training Center</b> — the Southeast destination for Cowboy Polo weekends.
+          Western horsemanship meets open-field play. Riders bring their own horses. A new tradition begins.
+        </p>
+      </header>
 
-        <section class="takeover" aria-label="Announcement">
-          <p class="kicker">THE FOUNDING RANCH WEEKEND</p>
-          <p class="blurb">
-            On the fields of <b>Creek Plantation Training Center</b>, the founding weekend of the <b>Cowboy Polo Circuit</b> will be held.
-            Western horsemanship meets open-field play. Riders bring their own horses. A new tradition begins.
-          </p>
-        </section>
-
-        <section class="split" aria-label="Details">
-          <div class="box">
-            <h3>The 777 Remuda</h3>
-            <div class="remudaTitle">The Founding String</div>
-            <ul class="lines">
-              <li><b>777</b> — Performance horses for open-field play</li>
-              <li><b>CP / 777</b> — Creek purpose-raised founding stock</li>
+      <section class="content">
+        <div class="hero">
+          <div class="block">
+            <p class="blockTitle">The Founding Ranch Weekend</p>
+            <p class="bigline">Creek Plantation • Martin, South Carolina</p>
+            <ul class="list">
+              <li><b>BYOH Clinic + Field Session</b> (horsemanship, pace, positioning)</li>
+              <li><b>Stick & Ball Fundamentals</b> (safety-first, correct mechanics)</li>
+              <li><b>Exhibition Chukkers</b> (controlled, cinematic, real play)</li>
+              <li><b>Prospect Showcase</b> (private treaty placements)</li>
             </ul>
           </div>
 
-          <div class="box">
-            <h3>Weekend Order</h3>
-            <p class="schedule"><b>FRIDAY</b> — Arrival &amp; Ranch Supper</p>
-            <p class="schedule"><b>SATURDAY</b> — Horsemanship &amp; Field Instruction</p>
-            <p class="schedule"><b>SUNDAY</b> — Exhibition Play &amp; Prospect Placement</p>
+          <div class="block schedule">
+            <p class="blockTitle">Weekend Order</p>
+            <p><b>Friday</b> — Arrival & Ranch Supper</p>
+            <p><b>Saturday</b> — Horsemanship & Field Instruction</p>
+            <p><b>Sunday</b> — Exhibition Play & Prospect Placement</p>
+
+            <div style="margin-top:12px;border-top:1px solid rgba(246,241,230,.16);padding-top:12px">
+              <p class="blockTitle">The 777 Remuda</p>
+              <p style="margin:0;color:rgba(246,241,230,.86);font-size:16px;line-height:1.25;">
+                <b>777</b> — open-field performance horses<br>
+                <b>CP / 777</b> — Creek purpose-raised founding stock
+              </p>
+            </div>
           </div>
-        </section>
+        </div>
+
+        <div class="callouts" aria-label="Highlights">
+          <div class="callout"><b>For Riders</b>Western riders & polo-curious — all levels welcome, safety first.</div>
+          <div class="callout"><b>For Breeders</b>A new lane for open-field prospects and long-strided type horses.</div>
+          <div class="callout"><b>For Patrons</b>Founding weekend access, placements, and the remuda story.</div>
+        </div>
 
         <div class="quote">“This is not an exhibition. It is an establishment.”</div>
+      </section>
 
-        <footer class="footer">
-          <p class="place">Creek Plantation Training Center • Martin, South Carolina</p>
-          <p class="brands">Cowboy Polo Circuit • Three Sevens • The 777 Remuda</p>
-          <p class="fine">Attendance by limited invitation. Bring-your-own-horse for mounted participants. Dates to be announced.</p>
-        </footer>
+      <footer>
+        <div class="where">
+          Creek Plantation Training Center • Martin, South Carolina • Dates TBD (Pilot)
+        </div>
 
-      </div>
-    </article>
+        <div class="cta">
+          Register interest: <a href="mailto:hello@cowboypolo.com">hello@cowboypolo.com</a><br>
+          Learn more: <a href="https://cowboypolo.com">cowboypolo.com</a>
+        </div>
+      </footer>
+
+    </main>
   </div>
 </body>
 </html>
